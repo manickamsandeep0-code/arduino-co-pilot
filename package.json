@@ -1,0 +1,108 @@
+{
+	"name": "arduino-co-pilot",
+	"displayName": "Arduino Co-Pilot",
+	"description": "AI-powered inline completions, diagnostics, and code improvements for Arduino development. Works 100% offline with local AI.",
+	"version": "1.0.0",
+	"publisher": "arduino-copilot",
+	"author": "Sandeep M K",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/yourusername/arduino-co-pilot"
+	},
+	"keywords": [
+		"arduino",
+		"ai",
+		"copilot",
+		"code completion",
+		"inline completion",
+		"embedded",
+		"iot",
+		"offline ai",
+		"llm"
+	],
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Machine Learning",
+		"Snippets"
+	],
+	"activationEvents": [
+        "onCommand:arduino-co-pilot.show",
+        "onLanguage:cpp"
+    ],
+	"main": "./extension.js",
+	"contributes": {
+    "commands": [
+      {
+        "command": "arduino-co-pilot.show",
+        "title": "Show Arduino Co-Pilot"
+      },
+      {
+        "command": "arduino-co-pilot.improveCode",
+        "title": "Arduino: Improve Selected Code"
+      },
+      {
+        "command": "arduino-co-pilot.explainCode",
+        "title": "Arduino: Explain Selected Code"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection && resourceExtname == .ino",
+          "command": "arduino-co-pilot.improveCode",
+          "group": "arduino-copilot@1"
+        },
+        {
+          "when": "editorHasSelection && resourceExtname == .ino",
+          "command": "arduino-co-pilot.explainCode",
+          "group": "arduino-copilot@2"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Arduino Co-Pilot Configuration",
+      "properties": {
+        "arduinoCoPilot.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for Arduino Co-Pilot (not currently used)"
+        },
+        "arduinoCoPilot.enableInlineCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered inline code completions"
+        },
+        "arduinoCoPilot.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered code diagnostics on save"
+        },
+        "arduinoCoPilot.enableHoverHelp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable hover documentation for Arduino functions"
+        }
+      }
+    }
+  },
+	"scripts": {
+		"lint": "eslint .",
+		"pretest": "npm run lint",
+		"test": "node ./test/runTest.js"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.85.0",
+		"@types/mocha": "^10.0.6",
+		"@types/node": "18.x",
+		"eslint": "^8.56.0",
+		"glob": "^10.3.10",
+		"mocha": "^10.2.0",
+		"typescript": "^5.3.3",
+		"@vscode/test-electron": "^2.3.8"
+	}
+}

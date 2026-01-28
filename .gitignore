@@ -1,0 +1,10 @@
+node_modules/
+*.vsix
+*.gguf
+.vscode-test/
+.vscode-test.mjs
+out/
+dist/
+*.log
+.DS_Store
+Thumbs.db
